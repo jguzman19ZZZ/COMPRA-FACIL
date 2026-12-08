@@ -5,6 +5,15 @@
   const $ = (id) => document.getElementById(id);
   const state = { products: [], category: "todas", query: "", sort: "featured", cart: {}, user: null, favorites: new Set(), authMode: "login" };
 
+  // Light mode is always the default. Theme choice is temporary for this page visit.
+  function applyTheme(theme) {
+    const dark = theme === "dark";
+    document.body.dataset.theme = dark ? "dark" : "light";
+    $("themeIcon").textContent = dark ? "☀" : "☾";
+    $("themeLabel").textContent = dark ? "Claro" : "Oscuro";
+    $("themeToggle").setAttribute("aria-label", dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
+  }
+
   const money = (value) => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(Number(value || 0));
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
   const token = () => localStorage.getItem(TOKEN_KEY);
@@ -196,6 +205,10 @@
   });
   $("searchInput").addEventListener("input", e => { state.query = e.target.value.trim().toLowerCase(); renderProducts(); });
   $("sortSelect").addEventListener("change", e => { state.sort = e.target.value; renderProducts(); });
+  $("themeToggle").addEventListener("click", () => {
+    applyTheme(document.body.dataset.theme === "dark" ? "light" : "dark");
+  });
+  applyTheme("light");
   $("cartButton").addEventListener("click", openCart);
   $("closeCart").addEventListener("click", closeCart);
   $("overlay").addEventListener("click", () => { closeCart(); closeAuth(); });
