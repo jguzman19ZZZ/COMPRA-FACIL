@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompraFácil</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f5cff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CompraFácil">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="extra.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1f5cff;--blue2:#4a8bff;--navy:#0b1b4d;--sky:#eaf1ff;--ink:#0f1b3d;--mut:#5b6b91;--line:#e3eaf8;--red:#ff3b4e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#dfeaff,#f4f8ff 60%,#cfe0ff);min-height:100vh;display:grid;place-items:center}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+svg{width:1.4em;height:1.4em;display:block}
+.phone{position:relative;width:100%;height:100vh;background:#fff;overflow:hidden}
+@media(min-width:500px){.phone{width:390px;height:min(844px,96vh);border:10px solid var(--navy);border-radius:46px;box-shadow:0 30px 70px rgba(31,92,255,.25)}}
+.screen{position:absolute;inset:0;bottom:0;overflow-y:auto;background:#f7faff;transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .45s;padding-bottom:90px}
+.screen.left{transform:translateX(-30%);opacity:0;pointer-events:none}
+.screen.right{transform:translateX(100%);pointer-events:none}
+.logo{font-weight:800;letter-spacing:-.03em}.logo b{color:var(--blue)}
+
+/* Bienvenida */
+#welcome{background:linear-gradient(#fff,#eaf1ff);padding:0 24px 28px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.bagmark{width:84px;height:84px;margin-top:64px;background:linear-gradient(145deg,var(--blue2),var(--blue));border-radius:24px;display:grid;place-items:center;color:#fff}
+.bagmark svg{width:46px;height:46px}
+#welcome h1{font-size:38px;margin-top:18px}
+#welcome p{color:var(--mut);font-size:17px;margin-top:8px;line-height:1.4}
+.hero-emoji{font-size:110px;margin:auto 0;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.btn{width:100%;padding:16px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;box-shadow:0 10px 24px rgba(31,92,255,.35);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.link{margin-top:16px;color:var(--blue);font-weight:700}
+
+/* Inicio */
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 8px;font-size:22px}
+.search{margin:8px 20px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 14px;color:var(--blue)}
+.search input{flex:1;border:0;outline:0;padding:14px 0;font:inherit;font-size:15px;background:none;color:var(--ink)}
+.banner{margin:12px 20px;border-radius:22px;padding:22px;color:#fff;background:linear-gradient(120deg,#1546d6,#3d86ff);position:relative;overflow:hidden;min-height:150px}
+.banner h2{font-size:26px;line-height:1.1;max-width:150px}.banner p{font-size:13px;margin:6px 0 12px;opacity:.9}
+.banner button{background:#fff;color:var(--blue);padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px}
+.banner .art{position:absolute;right:-4px;bottom:-14px;font-size:120px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:14px 20px 8px}
+.sec h3{font-size:18px}.sec a{color:var(--blue);font-weight:700;font-size:13px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px}
+.cat{background:#fff;border-radius:16px;padding:12px 4px 10px;text-align:center;font-size:12px;font-weight:600;border:2px solid transparent;transition:.2s}
+.cat span{display:block;font-size:38px;margin-bottom:4px}
+.cat.on{border-color:var(--blue);background:var(--sky)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px}
+.card{background:#fff;border-radius:18px;padding:10px;position:relative;box-shadow:0 4px 14px rgba(31,92,255,.07)}
+.pic{height:104px;border-radius:12px;background:linear-gradient(145deg,#f1f5ff,#dfe9ff);display:grid;place-items:center;font-size:56px}
+.card h4{font-size:14px;margin-top:8px}.card .pr{font-size:13px;color:var(--mut);margin:2px 0 8px;font-weight:600}
+.fav{position:absolute;top:14px;right:14px;color:var(--blue)}
+.fav svg{width:22px;height:22px}.fav.on{color:var(--red)}.fav.on svg{fill:currentColor}
+.fav.pop svg{animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.5)}}
+.add{width:100%;background:var(--blue);color:#fff;border-radius:10px;padding:9px;font-weight:700;font-size:13px;display:flex;gap:6px;justify-content:center;align-items:center;transition:background .2s,transform .15s}
+.add svg{width:16px;height:16px}.add:active{transform:scale(.95)}.add.ok{background:#16a34a}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:24px}
+.badge{position:absolute;top:-6px;right:-8px;background:var(--red);color:#fff;border-radius:99px;font-size:10px;min-width:17px;height:17px;display:grid;place-items:center;font-weight:700;transition:transform .3s}
+.badge.bump{transform:scale(1.5)}
+.rel{position:relative;display:inline-block}
+
+/* Perfil */
+.me{text-align:center;padding:36px 20px 16px}
+.avatar{width:104px;height:104px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(145deg,var(--blue2),var(--blue));color:#fff;display:grid;place-items:center;font-size:36px;font-weight:800;border:4px solid #fff;box-shadow:0 8px 20px rgba(31,92,255,.3)}
+.me h2{font-size:24px}.me p{color:var(--mut);margin-top:2px}
+.menu{margin:8px 20px;background:#fff;border-radius:20px;overflow:hidden}
+.menu button{display:flex;align-items:center;gap:14px;width:100%;padding:16px;font-weight:600;font-size:15px;border-bottom:1px solid var(--line);text-align:left}
+.menu button:last-child{border:0}.menu .ic{color:var(--blue)}.menu .ch{margin-left:auto;color:var(--mut)}.menu .ch svg{width:18px;height:18px}
+
+/* Barra inferior */
+#tabs{position:absolute;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);padding:8px 8px 14px;transition:transform .4s;z-index:5}
+#tabs.hide{transform:translateY(110%)}
+#tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut)}
+#tabs button.on{color:var(--blue)}
+
+/* Carrito */
+.shade{position:absolute;inset:0;background:rgba(11,27,77,.45);opacity:0;pointer-events:none;transition:.3s;z-index:8}
+.shade.open{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:75%;background:#fff;border-radius:26px 26px 0 0;padding:20px;transform:translateY(105%);transition:transform .4s cubic-bezier(.4,0,.2,1);z-index:9;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet h3{font-size:20px;margin-bottom:10px}
+.items{overflow-y:auto;flex:1}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .e{font-size:32px;width:52px;height:52px;border-radius:12px;background:var(--sky);display:grid;place-items:center}
+.row div:nth-child(2){flex:1;font-size:14px;font-weight:600}.row small{color:var(--mut);display:block;font-weight:500}
+.qty{display:flex;align-items:center;gap:8px;font-weight:700}
+.qty button{width:26px;height:26px;border-radius:50%;background:var(--sky);color:var(--blue);font-weight:800}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:14px 0}
+.toast{position:absolute;left:50%;bottom:100px;transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:20;white-space:nowrap;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- 1. Bienvenida -->
+  <section class="screen" id="welcome">
+    <div class="bagmark" id="ic-bag"></div>
+    <h1 class="logo">Compra<b>Fácil</b></h1>
+    <p>Compra inteligente,<br>vida más fácil.</p>
+    <div class="hero-emoji">🛒</div>
+    <button class="btn" onclick="start()">Comenzar</button>
+    <button class="link" onclick="showAuth('login')">Iniciar sesión</button>
+  </section>
+
+  <!-- 2. Inicio -->
+  <section class="screen" id="home">
+    <div class="top">
+      <span class="logo">Compra<b>Fácil</b></span>
+      <button class="rel" onclick="openCart()" aria-label="Carrito"><span id="ic-cart"></span><span class="badge" id="badge">0</span></button>
+    </div>
+    <label class="search"><span id="ic-search"></span><input id="q" type="search" placeholder="Buscar productos…" oninput="render()"></label>
+    <div class="banner">
+      <h2>Ofertas especiales</h2><p>Hasta 50% de descuento</p>
+      <button onclick="toast('¡Ofertas aplicadas en tu carrito!')">Comprar ahora</button>
+      <div class="art">🎧</div>
+    </div>
+    <div class="sec"><h3>Categorías</h3><a href="#" onclick="setCat('todas');return false">Ver todas</a></div>
+    <div class="cats" id="cats"></div>
+    <div class="sec"><h3>Productos destacados</h3></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- 3. Perfil -->
+  <section class="screen" id="profile">
+    <div class="me">
+      <div class="avatar" id="pav">?</div>
+      <h2 id="pname">Invitado</h2><p id="pmail">Inicia sesión para ver tu perfil</p>
+    </div>
+    <div class="menu" id="menu"></div>
+  </section>
+
+  <section class="screen right" id="auth" style="background:#fff;padding:0 24px">
+    <div class="bagmark" style="margin:56px auto 0" id="ic-bag2"></div>
+    <h2 id="atitle" style="text-align:center;font-size:26px;margin:18px 0 20px"></h2>
+    <form onsubmit="submitAuth(event)">
+      <input class="inp" id="aname" placeholder="Nombre completo" autocomplete="name">
+      <input class="inp" id="aemail" type="email" placeholder="Correo electrónico" autocomplete="email" required>
+      <input class="inp" id="apass" type="password" placeholder="Contraseña (mínimo 6 caracteres)" autocomplete="current-password" required minlength="6">
+      <p class="err" id="aerr"></p>
+      <button class="btn" id="asubmit"></button>
+    </form>
+    <button class="link" style="width:100%" id="aswitch" onclick="showAuth(mode==='login'?'register':'login')"></button>
+  </section>
+  <section class="screen right" id="sub"></section>
+
+  <nav id="tabs" class="hide">
+    <button data-t="home" onclick="go('home')"></button>
+    <button data-t="search" onclick="go('home');setTimeout(()=>q.focus(),450)"></button>
+    <button data-t="cart" onclick="openCart()"></button>
+    <button data-t="profile" onclick="go('profile')"></button>
+  </nav>
+
+  <div class="shade" id="shade" onclick="closeCart()"></div>
+  <div class="sheet" id="sheet">
+    <h3>Mi carrito</h3>
+    <div class="items" id="items"></div>
+    <div class="total"><span>Total</span><span id="total">RD$ 0</span></div>
+    <button class="btn" onclick="checkout()">Finalizar compra</button>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* ---------- Datos ---------- */
+const PRODUCTS = [
+  {id:1, name:'Audífonos Pro', price:4999, emoji:'🎧', cat:'tecnologia'},
+  {id:2, name:'Tenis Urbanos', price:3499, emoji:'👟', cat:'moda'},
+  {id:3, name:'Reloj Smart',   price:6299, emoji:'⌚', cat:'accesorios'},
+  {id:4, name:'Mochila Ciudad',price:1899, emoji:'🎒', cat:'moda'},
+  {id:5, name:'Cámara Mini',   price:8750, emoji:'📷', cat:'tecnologia'},
+  {id:6, name:'Lentes de sol', price:1250, emoji:'🕶️', cat:'accesorios'}
+];
+const CATS = [{k:'tecnologia',n:'Tecnología',e:'🎧'},{k:'moda',n:'Moda',e:'👟'},{k:'accesorios',n:'Accesorios',e:'⌚'}];
+const MENU = [['box','Mis pedidos'],['heart','Mis favoritos'],['pin','Direcciones'],['card','Métodos de pago'],['gear','Configuración'],['help','Ayuda y soporte'],['out','Cerrar sesión']];
+
+/* ---------- Iconos ---------- */
+const P = {
+ bag:'<path d="M6 8h12l1 12H5z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+ home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+ cart:'<path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
+ profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+ heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+ box:'<path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
+ pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ help:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+ out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>'
+};
+const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+const money = n => 'RD$ ' + n.toLocaleString('es-DO');
+const $ = id => document.getElementById(id);
+
+/* ---------- Estado ---------- */
+let cart = {}, favs = new Set([1]), cat = 'todas', current = 'welcome';
+const ORDER = ['welcome','home','profile'];
+
+/* ---------- Navegación (transición deslizante) ---------- */
+function go(name){
+  current = name;
+  const i = ORDER.indexOf(name);
+  ORDER.forEach((s,k) => $(s).className = 'screen ' + (k < i ? 'left' : k > i ? 'right' : ''));
+  $('tabs').classList.toggle('hide', name === 'welcome');
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === name));
+  closeCart();
+}
+
+/* ---------- Inicio ---------- */
+function setCat(k){ cat = (cat === k ? 'todas' : k); render(); }
+function render(){
+  $('cats').innerHTML = CATS.map(c => `<button class="cat ${cat===c.k?'on':''}" onclick="setCat('${c.k}')"><span>${c.e}</span>${c.n}</button>`).join('');
+  const term = $('q').value.trim().toLowerCase();
+  const list = PRODUCTS.filter(p => (cat==='todas'||p.cat===cat) && p.name.toLowerCase().includes(term));
+  $('grid').innerHTML = list.length ? list.map(p => `
+    <div class="card">
+      <button class="fav ${favs.has(p.id)?'on':''}" onclick="toggleFav(${p.id},this)" aria-label="Favorito">${ic('heart')}</button>
+      <div class="pic">${p.emoji}</div>
+      <h4>${p.name}</h4><div class="pr">${money(p.price)}</div>
+      <button class="add" onclick="addToCart(${p.id},this)">${ic('cart')} Agregar</button>
+    </div>`).join('') : '<div class="empty">No encontramos productos. Prueba con otra búsqueda.</div>';
+}
+function toggleFav(id,btn){
+  favs.has(id) ? favs.delete(id) : favs.add(id);
+  btn.classList.toggle('on'); btn.classList.add('pop');
+  setTimeout(()=>btn.classList.remove('pop'),400);
+  toast(favs.has(id) ? 'Agregado a favoritos' : 'Quitado de favoritos');
+}
+function addToCart(id,btn){
+  cart[id] = (cart[id]||0) + 1;
+  updateBadge();
+  btn.classList.add('ok'); btn.innerHTML = '✓ Agregado';
+  setTimeout(()=>{btn.classList.remove('ok'); btn.innerHTML = ic('cart')+' Agregar'},1000);
+}
+function count(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function updateBadge(){
+  const b = $('badge'); b.textContent = count(); b.classList.add('bump');
+  setTimeout(()=>b.classList.remove('bump'),300);
+  b.style.display = count() ? 'grid' : 'none';
+}
+
+/* ---------- Carrito ---------- */
+function openCart(){ drawCart(); $('shade').classList.add('open'); $('sheet').classList.add('open'); }
+function closeCart(){ $('shade').classList.remove('open'); $('sheet').classList.remove('open'); }
+function change(id,d){ cart[id] = (cart[id]||0) + d; if(cart[id] <= 0) delete cart[id]; updateBadge(); drawCart(); }
+function drawCart(){
+  const ids = Object.keys(cart);
+  $('items').innerHTML = ids.length ? ids.map(id => { const p = PRODUCTS.find(x=>x.id==id); return `
+    <div class="row"><div class="e">${p.emoji}</div>
+    <div>${p.name}<small>${money(p.price)}</small></div>
+    <div class="qty"><button onclick="change(${id},-1)">−</button>${cart[id]}<button onclick="change(${id},1)">+</button></div></div>`}).join('')
+    : '<div class="empty">Tu carrito está vacío. Agrega un producto para empezar.</div>';
+  $('total').textContent = money(ids.reduce((s,id)=>s+cart[id]*PRODUCTS.find(x=>x.id==id).price,0));
+}
+function checkout(){
+  if(!count()) return toast('Agrega al menos un producto');
+  cart = {}; updateBadge(); closeCart(); toast('¡Compra realizada! Gracias 🎉');
+}
+
+/* ---------- Perfil ---------- */
+$('menu').innerHTML = MENU.map(([i,t]) => `<button onclick="menuTap('${t}')"><span class="ic">${ic(i)}</span>${t}<span class="ch">${ic('chev')}</span></button>`).join('');
+function menuTap(t){
+  if(t === 'Cerrar sesión') return go('welcome');
+  if(t === 'Mis favoritos') return toast(favs.size + ' producto(s) en favoritos');
+  toast(t + ' (pantalla pendiente)');
+}
+
+/* ---------- Utilidades ---------- */
+let tt; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),1800); }
+
+/* ---------- Inicio de la app ---------- */
+$('ic-bag').innerHTML = ic('bag'); $('ic-cart').innerHTML = ic('cart'); $('ic-search').innerHTML = ic('search');
+document.querySelectorAll('#tabs button').forEach(b => { const n = {home:'Inicio',search:'Buscar',cart:'Carrito',profile:'Perfil'}[b.dataset.t]; b.innerHTML = ic(b.dataset.t) + n; });
+updateBadge(); render(); go('welcome');
+</script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b3d">
+  <title>CompraFácil | Tienda online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <a class="brand" href="#" aria-label="CompraFácil inicio"><span class="brand-mark">C</span><span>Compra<span class="brand-blue">Fácil</span></span></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-link active" data-category="todas">Inicio</button>
+        <button class="nav-link" data-category="tecnologia">Tecnología</button>
+        <button class="nav-link" data-category="moda">Moda</button>
+        <button class="nav-link" data-category="accesorios">Accesorios</button>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="accountButton" aria-label="Cuenta"><span class="user-icon">♙</span><span id="accountLabel">Mi cuenta</span></button>
+        <button class="cart-button" id="cartButton"><span>🛒</span> Carrito <b id="cartCount">0</b></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">COMPRA FÁCIL, COMPRA MEJOR</span>
+          <h1>Todo lo que buscas.<br><em>En un solo lugar.</em></h1>
+          <p>Descubre productos seleccionados para hacer tu día más fácil.</p>
+          <button class="primary-btn" id="exploreButton">Explorar productos <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-bag">🛍️</div><div class="float-card float-a">✨ Ofertas</div><div class="float-card float-b">📦 Favoritos</div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalog">
+        <div class="section-heading">
+          <div><span class="eyebrow">NUESTRA TIENDA</span><h2>Encuentra lo que necesitas</h2></div>
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar productos..." autocomplete="off"><kbd>⌘ K</kbd></label>
+        </div>
+        <div class="catalog-layout">
+          <aside class="sidebar">
+            <h3>Categorías</h3>
+            <button class="category active" data-category="todas"><span>✦</span> Todos los productos <small id="allCount">0</small></button>
+            <button class="category" data-category="tecnologia"><span>⌘</span> Tecnología</button>
+            <button class="category" data-category="moda"><span>♧</span> Moda</button>
+            <button class="category" data-category="accesorios"><span>◇</span> Accesorios</button>
+            <div class="sidebar-note"><span>💡</span><b>Compra inteligente</b><p>Productos para acompañarte todos los días.</p></div>
+          </aside>
+          <div class="products-area">
+            <div class="products-toolbar"><p id="resultLabel">Productos destacados</p><label class="sort-label">Ordenar por <select id="sortSelect"><option value="featured">Destacados</option><option value="price-asc">Precio: menor a mayor</option><option value="price-desc">Precio: mayor a menor</option><option value="name">Nombre</option></select></label></div>
+            <div class="product-grid" id="productGrid"><div class="loading">Cargando productos...</div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>Compra<span class="brand-blue">Fácil</span></span></a><p>Compra inteligente, vida más fácil.</p><span>© <span id="year"></span> CompraFácil</span></footer>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="drawer-head"><div><span class="eyebrow">TU COMPRA</span><h2>Mi carrito</h2></div><button class="close-btn" id="closeCart" aria-label="Cerrar">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer"><div class="subtotal"><span>Subtotal</span><strong id="cartTotal">$0</strong></div><p>El total final se confirma al procesar el pedido.</p><button class="primary-btn full" id="checkoutButton">Finalizar compra <span>→</span></button></div>
+  </aside>
+
+  <section class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true">
+    <button class="close-btn auth-close" id="closeAuth" aria-label="Cerrar">×</button>
+    <div class="auth-visual"><div class="auth-logo">C</div><span class="eyebrow">BIENVENIDO A COMPRAFÁCIL</span><h2>Una mejor forma<br>de comprar.</h2><p>Accede a tu cuenta para guardar tus favoritos y consultar tus compras.</p><div class="auth-decoration">🛍️</div></div>
+    <div class="auth-form-wrap">
+      <div class="auth-tabs"><button class="auth-tab active" data-mode="login">Iniciar sesión</button><button class="auth-tab" data-mode="register">Crear cuenta</button></div>
+      <h2 id="authTitle">¡Qué bueno verte!</h2><p class="form-subtitle" id="authSubtitle">Ingresa tus datos para continuar.</p>
+      <form id="authForm">
+        <label class="field" id="nameField" hidden>Nombre completo<input id="nameInput" name="name" autocomplete="name" minlength="2" placeholder="Tu nombre"></label>
+        <label class="field">Correo electrónico<input id="emailInput" name="email" type="email" required autocomplete="email" placeholder="nombre@correo.com"></label>
+        <label class="field">Contraseña<input id="passwordInput" name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></label>
+        <p class="form-message" id="authMessage" role="status"></p>
+        <button class="primary-btn full" id="authSubmit" type="submit">Iniciar sesión <span>→</span></button>
+      </form>
+      <p class="switch-auth" id="switchAuthText">¿Aún no tienes cuenta? <button data-mode="register">Regístrate</button></p>
+    </div>
+  </section>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="web.js"></script>
+</body>
+</html>

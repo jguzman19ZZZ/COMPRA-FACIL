@@ -1,0 +1,10 @@
+.inp{width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:15px;margin-bottom:10px;background:#fff;color:var(--ink);outline:0}
+.inp:focus{border-color:var(--blue)}
+.subbody{padding:8px 20px}
+#sub .top b{font-size:18px}
+#sub .top button{width:28px}
+.rowc{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.rowc small{grid-column:1/-1;color:var(--mut);font-size:12px}
+.rowc span{font-weight:700;color:var(--blue)}
+.del{color:var(--red);font-weight:700;font-size:12px;grid-column:1/-1;text-align:left;padding-top:4px}
+.err{color:var(--red);font-size:13px;min-height:18px;margin-bottom:8px}
